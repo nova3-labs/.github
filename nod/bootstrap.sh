@@ -20,6 +20,16 @@ NOD_DOMAIN=${NOD_DOMAIN:-}
 SELF=$NOD_DIR/deployment/self-host
 
 [ "$(id -u)" -eq 0 ] || { echo 'Run as root (sudo sh bootstrap.sh).' >&2; exit 1; }
+
+# NOD_DOMAIN=auto: give the VM a free HTTPS hostname from its public IP
+# (e.g. 3-90-1-2.sslip.io), so no DNS setup is needed.
+if [ "$NOD_DOMAIN" = auto ]; then
+  t=$(curl -fsS -m 3 -X PUT http://169.254.169.254/latest/api/token -H 'X-aws-ec2-metadata-token-ttl-seconds: 60' 2>/dev/null || true)
+  pub=$(curl -fsS -m 3 -H "X-aws-ec2-metadata-token: $t" http://169.254.169.254/latest/meta-data/public-ipv4 2>/dev/null || true)
+  [ -n "$pub" ] || pub=$(curl -fsS -4 -m 5 https://ifconfig.me)
+  NOD_DOMAIN="$(printf '%s' "$pub" | tr . -).sslip.io"
+  echo "==> Public address will be https://$NOD_DOMAIN"
+fi
 . /etc/os-release
 [ "${ID:-}" = ubuntu ] || echo "Warning: tested on Ubuntu 24.04, found ${PRETTY_NAME:-unknown}." >&2
 
