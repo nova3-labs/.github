@@ -8,7 +8,7 @@ set -euo pipefail
 NAME=${NAME:-nod}
 REGION=${REGION:-us-east-1}
 AZ=${AZ:-${REGION}a}
-BOOTSTRAP_URL=${BOOTSTRAP_URL:-__BOOTSTRAP_URL__}
+BOOTSTRAP_URL=${BOOTSTRAP_URL:-https://raw.githubusercontent.com/nova3-labs/.github/597f879b454fb1bd61214bf316909578e68957d9/nod/bootstrap.sh}
 export AWS_DEFAULT_REGION=$REGION AWS_PAGER=''
 LS="aws lightsail"
 PARAM=/nod/$NAME/auth-token
