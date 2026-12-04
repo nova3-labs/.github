@@ -7,6 +7,18 @@ commit `c3771194929c3579e9d57acdf2145a773ab3fda0`).
 One Nod server belongs to one person. The access token gives full access to
 the assistant and every connected account.
 
+## Fastest path: AWS Lightsail from your phone
+
+1. Open the AWS Console app (or console.aws.amazon.com), region N. Virginia, and open CloudShell.
+2. Paste the one-line command from `aws-lightsail-deploy.sh`'s header (raw GitHub URL, pinned to a commit).
+
+In about a minute it prints your Nod address (`https://<static IP>`) and access token.
+The server installs Nod by itself in 15 to 30 minutes. Run the same line again to check status.
+Cost: the Lightsail 2 vCPU / 8 GB plan (US$44/month on 2026-12-04, shown when the script runs).
+HTTPS uses a Let's Encrypt IP certificate, so no domain is needed.
+
+## Manual path
+
 ## 1. Create the VM
 
 | Setting | Value |
